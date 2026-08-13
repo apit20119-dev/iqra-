@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kembara Matematik Comel 🎨✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap');
+        body { font-family: 'Fredoka', cursive, sans-serif; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+        .bg-pattern { background-color: #fef08a; background-image: radial-gradient(#f472b6 2px, transparent 2px), radial-gradient(#38bdf8 2px, #fef08a 2px); background-size: 80px 80px; background-position: 0 0, 40px 40px; }
+        .bouncy { animation: bounce 2s infinite; }
+        @keyframes bounce { 0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);} }
+        .pop-btn { transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .pop-btn:active { transform: scale(0.9); }
+        .star-pop { animation: starScale 0.6s ease-out forwards; }
+        @keyframes starScale { 0%{transform:scale(0) rotate(0deg); opacity:0;}50%{transform:scale(1.3) rotate(180deg); opacity:1;}100%{transform:scale(1) rotate(360deg); opacity:1;} }
+    </style>
+</head>
+<body class="bg-pattern min-h-screen flex flex-col justify-between items-center p-3 sm:p-6 overflow-x-hidden text-slate-800">
+
+    <header class="w-full max-w-xl flex justify-between items-center bg-white/90 backdrop-blur-md p-3 sm:p-4 rounded-3xl shadow-lg border-4 border-amber-300 z-10">
+        <button id="homeBtn" onclick="showMenu()" class="hidden bg-pink-400 hover:bg-pink-500 text-white font-bold px-4 py-2 rounded-2xl shadow-md pop-btn flex items-center gap-2 text-lg" aria-label="Kembali ke menu utama">
+            <i class="fa-solid fa-house" aria-hidden="true"></i> Utama
+        </button>
+        <div id="appTitle" class="text-xl sm:text-2xl font-black text-pink-500 flex items-center gap-2 mx-auto" role="heading" aria-level="1">
+            <span>🎒 Kembara Matematik</span>
+        </div>
+        <button id="qrOpenBtn" class="bg-indigo-400 hover:bg-indigo-500 text-white font-bold p-3 rounded-2xl shadow-md pop-btn flex items-center justify-center" aria-label="Buka kod QR">
+            <i class="fa-solid fa-qrcode text-xl" aria-hidden="true"></i>
+        </button>
+    </header>
+
+    <main class="w-full max-w-xl flex-1 flex flex-col justify-center items-center my-4">
+        <div id="menuScreen" class="w-full bg-white/90 backdrop-blur-md p-6 sm:p-8 rounded-3xl shadow-xl border-4 border-sky-300 text-center animate__animated animate__fadeIn">
+            <h1 class="text-2xl sm:text-3xl font-black text-sky-500 mb-2">Pilih Umur Adik! 🎈</h1>
+            <p class="text-slate-500 mb-6 font-semibold">Permainan interaktif khas mengikut perkembangan minda anak</p>
+            <div class="space-y-4">
+                <button data-level="1" class="levelBtn w-full bg-gradient-to-r from-amber-300 to-yellow-400 hover:from-amber-400 hover:to-yellow-500 text-slate-800 p-4 rounded-3xl shadow-lg border-b-4 border-yellow-600 pop-btn flex items-center justify-between group" aria-label="Mula Tahap 1: 1 hingga 2 tahun">
+                    <div class="flex items-center gap-4">
+                        <span class="text-4xl bg-white p-2 rounded-2xl shadow-inner" aria-hidden="true">👶</span>
+                        <div class="text-left">
+                            <div class="text-xl font-bold text-amber-900">1 - 2 Tahun</div>
+                            <div class="text-xs text-amber-800">Kenal Bentuk, Warna & Angka</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-circle-play text-3xl text-amber-900 group-hover:scale-110 transition" aria-hidden="true"></i>
+                </button>
+
+                <button data-level="2" class="levelBtn w-full bg-gradient-to-r from-emerald-300 to-teal-400 hover:from-emerald-400 hover:to-teal-500 text-teal-950 p-4 rounded-3xl shadow-lg border-b-4 border-teal-700 pop-btn flex items-center justify-between group" aria-label="Mula Tahap 2: 3 hingga 4 tahun">
+                    <div class="flex items-center gap-4">
+                        <span class="text-4xl bg-white p-2 rounded-2xl shadow-inner" aria-hidden="true">🐥</span>
+                        <div class="text-left">
+                            <div class="text-xl font-bold text-teal-950">3 - 4 Tahun</div>
+                            <div class="text-xs text-teal-900">Mari Kira Objek Comel (1-5)</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-circle-play text-3xl text-teal-950 group-hover:scale-110 transition" aria-hidden="true"></i>
+                </button>
+
+                <button data-level="3" class="levelBtn w-full bg-gradient-to-r from-purple-300 to-indigo-400 hover:from-purple-400 hover:to-indigo-500 text-purple-950 p-4 rounded-3xl shadow-lg border-b-4 border-purple-700 pop-btn flex items-center justify-between group" aria-label="Mula Tahap 3: 4 hingga 5 tahun">
+                    <div class="flex items-center gap-4">
+                        <span class="text-4xl bg-white p-2 rounded-2xl shadow-inner" aria-hidden="true">🦁</span>
+                        <div class="text-left">
+                            <div class="text-xl font-bold text-purple-950">4 - 5 Tahun</div>
+                            <div class="text-xs text-purple-900">Tambah Gambar Mudah</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-circle-play text-3xl text-purple-950 group-hover:scale-110 transition" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="gameScreen" class="w-full hidden flex-col items-center">
+            <div class="w-full bg-white/95 backdrop-blur-md p-6 rounded-3xl shadow-xl border-4 border-pink-300 text-center relative overflow-hidden mb-4">
+                <div class="absolute top-3 right-4 flex items-center gap-1 bg-yellow-100 px-3 py-1 rounded-full border border-yellow-300">
+                    <i class="fa-solid fa-star text-yellow-500 text-lg" aria-hidden="true"></i>
+                    <span id="scoreText" class="font-bold text-yellow-700 text-lg" aria-live="polite">0</span>
+                </div>
+
+                <h2 id="questionInstruction" class="text-2xl font-black text-slate-700 mb-4 mt-2">Mana satu warna Merah?</h2>
+
+                <div id="visualArea" class="min-h-[160px] flex flex-wrap items-center justify-center gap-3 p-4 bg-sky-50 rounded-2xl border-2 border-dashed border-sky-200 mb-6" role="region" aria-live="polite" aria-label="Kawasan visual soalan"></div>
+
+                <div id="optionsArea" class="grid grid-cols-2 gap-4" role="list"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- QR Modal with copy & download -->
+    <div id="qrModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50" aria-hidden="true">
+        <div class="bg-white rounded-3xl p-6 text-center max-w-xs w-full shadow-2xl border-4 border-indigo-300 relative">
+            <button id="qrCloseBtn" class="absolute top-3 right-3 text-slate-400 hover:text-slate-600 text-xl p-2" aria-label="Tutup kod QR">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+            <h3 class="text-xl font-bold text-indigo-600 mb-2">Imbas Kod QR</h3>
+            <p class="text-xs text-slate-500 mb-4">Imbas terus di telefon bimbit atau tablet adik. (QR mengandungi content:// URI)</p>
+            <div id="qrcode" class="flex justify-center p-3 bg-white border-2 border-indigo-100 rounded-2xl shadow-inner mb-4" aria-hidden="true"></div>
+
+            <div class="flex gap-2 justify-center mb-2">
+                <button id="copyUriBtn" class="bg-amber-300 hover:bg-amber-400 text-amber-900 font-bold px-3 py-2 rounded-xl pop-btn" aria-label="Salin URI ke papan klip">
+                    <i class="fa-solid fa-copy mr-2"></i> Salin URI
+                </button>
+                <button id="downloadQrBtn" class="bg-green-300 hover:bg-green-400 text-green-900 font-bold px-3 py-2 rounded-xl pop-btn" aria-label="Muat turun imej QR">
+                    <i class="fa-solid fa-download mr-2"></i> Muat Turun PNG
+                </button>
+            </div>
+
+            <a id="openUriLink" class="text-xs text-indigo-500 font-semibold bg-indigo-50 p-2 rounded-xl inline-block" href="#" target="_self">Buka URI (bergantung pada peranti)</a>
+
+            <p class="text-xs text-indigo-500 mt-3">Nota: Jika QR hanya memaparkan teks, imbas kemudian salin URI ke aplikasi yang boleh membuka content://</p>
+        </div>
+    </div>
+
+    <footer class="text-center text-xs font-semibold text-slate-500 py-2">Dibuat khas dengan ❤️ untuk minda si comel</footer>
+
+    <script>
+        // QR content (your content:// URI)
+        const qrText = "content://com.whatsapp.provider.media/item/8d08fe3e-6286-45de-9038-3ada0f330113";
+
+        // Minimal game data (kept from previous version)
+        const items = [
+            { emoji: '🍎', name: 'Epal' }, { emoji: '🐥', name: 'Anak Ayam' }, { emoji: '🐱', name: 'Kucing' },
+            { emoji: '🚗', name: 'Kereta' }, { emoji: '⭐️', name: 'Bintang' }, { emoji: '🎈', name: 'Belon' },
+            { emoji: '🐻', name: 'Beruang' }, { emoji: '🐰', name: 'Arnab' }
+        ];
+        const colors = [
+            { name: 'Merah', class: 'bg-red-400 border-red-600', label: 'Merah' },
+            { name: 'Biru', class: 'bg-blue-400 border-blue-600', label: 'Biru' },
+            { name: 'Kuning', class: 'bg-yellow-400 border-yellow-600', label: 'Kuning' },
+            { name: 'Hijau', class: 'bg-emerald-400 border-emerald-600', label: 'Hijau' }
+        ];
+
+        let currentLevel = 1, score = 0, correctAnswer = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Generate QR inside modal
+            const qrcodeContainer = document.getElementById("qrcode");
+            qrcodeContainer.innerHTML = '';
+            new QRCode(qrcodeContainer, {
+                text: qrText,
+                width: 180,
+                height: 180,
+                colorDark : "#111827",
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.H
+            });
+
+            // Buttons: open modal, close, copy, download
+            document.getElementById('qrOpenBtn').addEventListener('click', () => {
+                document.getElementById('qrModal').classList.remove('hidden');
+                document.getElementById('qrModal').setAttribute('aria-hidden', 'false');
+            });
+            document.getElementById('qrCloseBtn').addEventListener('click', () => {
+                document.getElementById('qrModal').classList.add('hidden');
+                document.getElementById('qrModal').setAttribute('aria-hidden', 'true');
+            });
+
+            document.getElementById('copyUriBtn').addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(qrText);
+                    const btn = document.getElementById('copyUriBtn');
+                    const old = btn.innerHTML;
+                    btn.innerHTML = 'Disalin ✓';
+                    setTimeout(() => btn.innerHTML = old, 1400);
+                } catch (err) {
+                    alert('Tidak dapat salin secara automatik — sila salin secara manual:\n' + qrText);
+                }
+            });
+
+            // Download PNG via external QR image generator (works cross-browser)
+            document.getElementById('downloadQrBtn').addEventListener('click', () => {
+                const apiUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=' + encodeURIComponent(qrText);
+                // open in new tab which triggers download in many browsers or user can right-click Save As
+                window.open(apiUrl, '_blank', 'noopener');
+            });
+
+            // "Open URI" link (may or may not work depending on browser / platform)
+            const openLink = document.getElementById('openUriLink');
+            openLink.href = qrText;
+            openLink.addEventListener('click', (e) => {
+                // Attempt navigation; often blocked in desktop browsers for content:// URIs
+                // but in some Android WebViews it may trigger a content provider open.
+                // We keep default behavior (href) and also attempt programmatic navigation as fallback.
+                setTimeout(() => {
+                    try { window.location.href = qrText; } catch (err) { /* ignore */ }
+                }, 10);
+            });
+
+            // Level buttons
+            document.querySelectorAll('.levelBtn').forEach(btn => {
+                btn.addEventListener('click', () => startGame(Number(btn.dataset.level)));
+            });
+
+            document.getElementById('homeBtn').addEventListener('click', showMenu);
+        });
+
+        function toggleQRModal() {
+            const modal = document.getElementById('qrModal');
+            modal.classList.toggle('hidden');
+        }
+
+        function showMenu() {
+            document.getElementById('menuScreen').classList.remove('hidden');
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('homeBtn').classList.add('hidden');
+        }
+
+        function startGame(level) {
+            currentLevel = level;
+            score = 0;
+            document.getElementById('scoreText').innerText = score;
+            document.getElementById('menuScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.remove('hidden');
+            document.getElementById('homeBtn').classList.remove('hidden');
+            generateQuestion();
+        }
+
+        function createOptionButton(display, value, ariaLabel) {
+            const btn = document.createElement('button');
+            btn.className = `bg-teal-300 hover:bg-teal-400 text-teal-950 border-teal-600 font-black text-3xl h-20 rounded-3xl border-b-4 shadow-lg pop-btn flex items-center justify-center`;
+            btn.innerText = display;
+            btn.setAttribute('aria-label', ariaLabel ?? `Jawapan ${display}`);
+            btn.addEventListener('click', (e) => checkAnswer(value, e));
+            return btn;
+        }
+
+        function generateQuestion() {
+            const visualArea = document.getElementById('visualArea');
+            const optionsArea = document.getElementById('optionsArea');
+            const instruction = document.getElementById('questionInstruction');
+            visualArea.innerHTML = ''; optionsArea.innerHTML = '';
+
+            if (currentLevel === 1) {
+                const mode = Math.floor(Math.random() * 2);
+                if (mode === 0) {
+                    const targetColor = colors[Math.floor(Math.random() * colors.length)];
+                    instruction.innerHTML = `Ketuk warna <span class="text-pink-500 font-black">${targetColor.name}</span>! 🎨`;
+                    correctAnswer = targetColor.name;
+                    let shuffledColors = [...colors].sort(() => 0.5 - Math.random());
+                    shuffledColors.forEach(col => {
+                        const btn = document.createElement('button');
+                        btn.className = `h-24 ${col.class} rounded-3xl border-b-4 shadow-lg pop-btn flex items-center justify-center`;
+                        btn.setAttribute('aria-label', `Warna ${col.label}`);
+                        btn.addEventListener('click', (e) => checkAnswer(col.name, e));
+                        optionsArea.appendChild(btn);
+                    });
+                } else {
+                    const num = Math.floor(Math.random() * 3) + 1;
+                    instruction.innerHTML = `Ketuk nombor <span class="text-sky-500 font-black">${num}</span>! 🔢`;
+                    correctAnswer = num;
+                    visualArea.innerHTML = `<div class="text-7xl font-black text-sky-400 animate__animated animate__pulse animate__infinite">${num}</div>`;
+                    let options = [1,2,3].sort(() => 0.5 - Math.random());
+                    options.forEach(opt => {
+                        const btn = createOptionButton(opt, opt, `Nombor ${opt}`);
+                        btn.className = `bg-amber-300 hover:bg-amber-400 text-amber-900 border-amber-500 font-black text-4xl h-20 rounded-3xl border-b-4 shadow-lg pop-btn flex items-center justify-center`;
+                        optionsArea.appendChild(btn);
+                    });
+                }
+            } else if (currentLevel === 2) {
+                const count = Math.floor(Math.random() * 5) + 1;
+                const randomItem = items[Math.floor(Math.random() * items.length)];
+                correctAnswer = count;
+                instruction.innerHTML = `Berapa banyak <span class="text-emerald-600 font-black">${randomItem.name}</span> ada? 🤔`;
+                for (let i = 0; i < count; i++) {
+                    const itemEl = document.createElement('span');
+                    itemEl.className = 'text-5xl animate__animated animate__bounceIn';
+                    itemEl.style.animationDelay = `${i * 0.1}s`;
+                    itemEl.innerText = randomItem.emoji;
+                    visualArea.appendChild(itemEl);
+                }
+                let choices = [count];
+                while (choices.length < 4) {
+                    let rand = Math.floor(Math.random() * 5) + 1;
+                    if (!choices.includes(rand)) choices.push(rand);
+                }
+                choices.sort(() => 0.5 - Math.random());
+                choices.forEach(opt => {
+                    const btn = createOptionButton(opt, opt, `Pilihan ${opt}`);
+                    btn.className = `bg-teal-300 hover:bg-teal-400 text-teal-950 border-teal-600 font-black text-3xl h-20 rounded-3xl border-b-4 shadow-lg pop-btn flex items-center justify-center`;
+                    optionsArea.appendChild(btn);
+                });
+            } else if (currentLevel === 3) {
+                const num1 = Math.floor(Math.random() * 3) + 1;
+                const num2 = Math.floor(Math.random() * 3) + 1;
+                const randomItem = items[Math.floor(Math.random() * items.length)];
+                correctAnswer = num1 + num2;
+                instruction.innerHTML = `Jumlahkan semua <span class="text-purple-600 font-black">${randomItem.name}</span>! ➕`;
+                const group1 = document.createElement('div'); group1.className='flex gap-1 bg-white p-2 rounded-xl border border-purple-200';
+                for(let i=0;i<num1;i++) group1.innerHTML += `<span class="text-3xl">${randomItem.emoji}</span>`;
+                const plus = document.createElement('span'); plus.className='text-3xl font-black text-purple-500 self-center mx-2'; plus.innerText = '+';
+                const group2 = document.createElement('div'); group2.className='flex gap-1 bg-white p-2 rounded-xl border border-purple-200';
+                for(let i=0;i<num2;i++) group2.innerHTML += `<span class="text-3xl">${randomItem.emoji}</span>`;
+                const wrapper = document.createElement('div'); wrapper.className='flex items-center gap-3'; wrapper.appendChild(group1); wrapper.appendChild(plus); wrapper.appendChild(group2);
+                visualArea.appendChild(wrapper);
+                let choices = [correctAnswer];
+                while (choices.length < 4) {
+                    let rand = Math.floor(Math.random() * 6) + 1;
+                    if (!choices.includes(rand)) choices.push(rand);
+                }
+                choices.sort(() => 0.5 - Math.random());
+                choices.forEach(opt => {
+                    const btn = createOptionButton(opt, opt, `Pilihan ${opt}`);
+                    btn.className = `bg-purple-300 hover:bg-purple-400 text-purple-950 border-purple-600 font-black text-3xl h-20 rounded-3xl border-b-4 shadow-lg pop-btn flex items-center justify-center`;
+                    optionsArea.appendChild(btn);
+                });
+            }
+        }
+
+        function playAudio(type) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain); gain.connect(ctx.destination);
+                if (type === 'win') {
+                    osc.type='triangle'; osc.frequency.setValueAtTime(300, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(600, ctx.currentTime+0.3);
+                    gain.gain.setValueAtTime(0.3, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime+0.3);
+                    osc.start(); osc.stop(ctx.currentTime+0.3);
+                } else {
+                    osc.type='sine'; osc.frequency.setValueAtTime(200, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(150, ctx.currentTime+0.2);
+                    gain.gain.setValueAtTime(0.2, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime+0.2);
+                    osc.start(); osc.stop(ctx.currentTime+0.2);
+                }
+            } catch (err) { console.warn('Audio not available:', err); }
+        }
+
+        function checkAnswer(selected, e) {
+            if (typeof correctAnswer === 'number') selected = Number(selected); else selected = String(selected);
+            const targetEl = e && e.currentTarget ? e.currentTarget : null;
+            if (selected === correctAnswer) {
+                playAudio('win'); score += 10; document.getElementById('scoreText').innerText = score;
+                const praise = ['PANDAI!','HEBAT!','BIJAKNYA!','CANTIK!']; document.getElementById('feedbackTitle') && (document.getElementById('feedbackTitle').innerText = praise[Math.floor(Math.random()*praise.length)]);
+                // show a simple alert or you could show your modal; keeping minimal to avoid duplicating UI used earlier
+                setTimeout(generateQuestion, 200);
+            } else {
+                playAudio('wrong');
+                if (targetEl) {
+                    targetEl.classList.add('animate__animated','animate__headShake');
+                    setTimeout(()=> targetEl.classList.remove('animate__animated','animate__headShake'), 500);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
